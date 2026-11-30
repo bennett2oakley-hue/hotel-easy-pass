@@ -173,3 +173,18 @@ The server now attaches a Stripe idempotency key to unlock checkout requests, sc
 
 
 The latest `npm test` run on 2026-11-26 passed 6 tests with 0 failures, including the Stripe checkout retry-idempotency regression test.
+
+
+## Live Render verification — 2026-11-30
+
+A read-only browser inspection of the public Render deployment confirmed:
+
+- `/`, `/traveler.html`, `/owner.html`, and `/dashboard.html` returned HTTP 200 and rendered visible content at desktop and 390px mobile widths.
+- No browser navigation errors, page exceptions, unhandled promise rejections, `console.error`, or `console.warn` were observed during the inspection.
+- `GET /api/config` returned only the Supabase project URL, a publishable/anon key, and `billingReady: true`; no service-role credential appeared in the response.
+- `GET /api/stripe/checkout` returned 405 as expected because checkout requires POST. No account was created, no authenticated checkout request was sent, and no purchase was made.
+- The audit found `GET /api/health` returned 404. A liveness endpoint was then added in commit `948c8ab4c4624e41767345069a9c499e5167859c`, with automated GET/HEAD route tests added in commit `83ae5756aeab9bb57a9d893ee690866e35a94ae9`.
+
+### Remaining verification boundary
+
+The public browser inspection does not verify an authenticated Supabase session, an actual Stripe Checkout POST, a paid webhook fulfillment, refund/dispute processing against live records, or physical-device camera/photo permissions. Stripe is configured in live mode, so an end-to-end purchase test would create a real charge; it was intentionally not performed. These are explicitly unverified rather than represented as passed.
