@@ -80,6 +80,14 @@ async function handler(req, res) {
   try { pathname = new URL(req.url, "http://localhost").pathname; }
   catch { headers(res, 400, "text/plain; charset=utf-8"); return res.end("Bad Request"); }
 
+  if (pathname === "/api/health" && (req.method === "GET" || req.method === "HEAD")) {
+    headers(res, 200, "application/json; charset=utf-8");
+    return res.end(req.method === "HEAD" ? undefined : JSON.stringify({
+      ok: true,
+      service: "hotel-easy-pass",
+      status: "healthy"
+    }));
+  }
   if (pathname === "/api/config" && req.method === "GET") {
     headers(res, 200, "application/json; charset=utf-8");
     return res.end(JSON.stringify({
