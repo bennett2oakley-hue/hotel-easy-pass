@@ -47,6 +47,7 @@ Hotel Easy Pass includes browser-local product analytics. Lightweight events are
 - IndexedDB room-photo storage on supported browsers
 - Supabase Auth and a dedicated entitlement database are required for paid Traveler Pass unlock
 - No framework build step
+- Lightweight liveness endpoint at `GET /api/health`
 
 ## Quality and delivery
 
