@@ -29,6 +29,9 @@ jobs:
         run: |
           node --check main.js
           node --check server.js
+          node --check billing.js
+          node --check cloud-sync.js
+          node --check pms-connect.js
       - name: Verify app starts
         run: |
           node server.js > /tmp/hep-server.log 2>&1 &
