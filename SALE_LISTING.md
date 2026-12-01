@@ -47,8 +47,8 @@ A buyer can build revenue through hotel partner programs, affiliate travel offer
 ## Technical Snapshot
 - Vanilla HTML, CSS and JavaScript
 - Progressive Web App manifest and service worker
-- Browser-local persistence
-- IndexedDB room-photo storage on supported browsers
+- Browser-local persistence with authenticated Supabase cloud sync for supported traveler and owner records
+- IndexedDB room-photo storage with private Supabase Storage sync when signed in
 - Browser-local product analytics
 - GitHub Actions CI and automated packaging
 - Web deployment configuration
@@ -70,7 +70,7 @@ A read-only browser audit loaded the traveler entry, traveler flow, owner hub, a
 ## Business Status and Important Disclosures
 Hotel Easy Pass is a **pre-revenue software asset / working PWA**, not an established revenue-generating business. No verified revenue, customers, profit, traffic, retention, hotel partnerships or recurring subscription revenue are included in this sale.
 
-The current package does not include a hosted universal booking engine, payment processor, universal PMS integrations, universal smart-lock integrations, server-side photo storage, published native apps under the seller's developer accounts or a fully implemented AI research/backend service. Traveler and owner data are browser-local and may not follow a user to another device. These are expansion opportunities for the buyer.
+The current package does not include a hosted universal booking engine, universal PMS integrations, universal smart-lock integrations, phone-based room unlocking, published native apps under the seller's developer accounts or a fully implemented AI research/backend service. Stripe webhook entitlement fulfillment has automated simulated-signature coverage, but a real authenticated test-mode purchase has not been verified. Physical-device camera permission/photo capture and authenticated two-device sync acceptance tests remain outstanding. Supported traveler and owner records can sync through the dedicated Supabase project when users sign in; a live authenticated two-device round-trip remains outstanding and should be verified by the buyer. These are expansion opportunities for the buyer.
 
 ## Buyer Opportunity
 The platform can be expanded with PMS integrations, booking/payment infrastructure, smart-lock integrations, cloud photo storage, team access, hotel partnerships, affiliate programs, subscription/B2B licensing, native app publishing and AI research/recommendation services.
