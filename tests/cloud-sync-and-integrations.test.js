@@ -37,3 +37,11 @@ test("keyless entry is clearly reserved for a future purchaser",()=>{
   assert.match(read("docs/PMS-INTEGRATIONS.md"),/Phone-based room unlocking/);
   assert.match(read("owner.html"),/future purchaser feature/);
 });
+
+test("native app declares camera/photo permissions for its embedded WebView",()=>{
+  const config=JSON.parse(read("mobile/app.json"));
+  assert.ok(config.expo.android.permissions.includes("android.permission.CAMERA"));
+  assert.ok(config.expo.ios.infoPlist.NSCameraUsageDescription);
+  assert.ok(config.expo.ios.infoPlist.NSPhotoLibraryUsageDescription);
+  assert.match(read("mobile/App.tsx"),/mediaCapturePermissionGrantType/);
+});
