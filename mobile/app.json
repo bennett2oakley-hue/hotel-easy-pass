@@ -7,9 +7,26 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "scheme": "hotel-easy-pass",
-    "android": {"package": "com.bennett2oakley.hoteleasypass", "versionCode": 1},
-    "ios": {"bundleIdentifier": "com.bennett2oakley.hoteleasypass", "supportsTablet": true},
-    "web": {"bundler": "metro"},
-    "extra": {"productionUrl": "https://hotel-easy-pass.onrender.com"}
+    "android": {
+      "package": "com.bennett2oakley.hoteleasypass",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.bennett2oakley.hoteleasypass",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Hotel Easy Pass uses the camera to document room condition before and after a hotel stay.",
+        "NSPhotoLibraryUsageDescription": "Hotel Easy Pass lets you choose room-condition photos from your photo library."
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "productionUrl": "https://hotel-easy-pass.onrender.com"
+    }
   }
 }
