@@ -10,6 +10,7 @@
 - Added an Owner Hub account sign-in/create-account card and visible sync status.
 - Added direct booking URL storage and standard iCalendar (.ics) import/export.
 - Added a camera permission test action that requests the browser camera on user action and releases the camera stream immediately.
+- Added Android CAMERA permission and iOS camera/photo-library usage descriptions to the native Expo app configuration, plus same-host media permission handling in the WebView.
 - Added an automated Stripe webhook fulfillment test that sends a correctly signed, simulated paid Checkout event and verifies the expected active lifetime entitlement upsert.
 
 ## Verification evidence
@@ -38,3 +39,6 @@ The Owner Hub now has a user-initiated camera permission test and photo inputs c
 
 ### Phone-based room unlocking
 Deferred intentionally as a purchaser extension. It requires a supported lock/access-control vendor, compatible property hardware, vendor SDK/API access, property authorization and security testing. No phone-unlock capability is claimed as currently working.
+
+
+Native camera configuration was checked by the mobile CI workflow's Expo config/prebuild and TypeScript validation; this is not a substitute for a physical Android/iOS camera capture test.
