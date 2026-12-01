@@ -60,6 +60,7 @@ export default function App() {
         thirdPartyCookiesEnabled
         setSupportMultipleWindows={false}
         allowsBackForwardNavigationGestures
+        mediaCapturePermissionGrantType="grantIfSameHostElsePrompt"
         onLoadStart={() => { setLoading(true); setFailed(false); }}
         onLoadEnd={() => { setLoading(false); setRefreshing(false); }}
         onError={() => { setLoading(false); setRefreshing(false); setFailed(true); }}
