@@ -4,7 +4,7 @@
     "hep_hotel","hep_traveler","hep_rewards","hep_notes","hep_checklist","hep_packing",
     "hep_room_check-in_note","hep_room_check-out_note","hep_owner_profile","hep_owner_offer",
     "hep_owner_inspection","hep_owner_requests","hep_staff_shifts","hep_owner_identity",
-    "hep_owner_identity_skipped"
+    "hep_owner_identity_skipped","hep_pms_connection","hep_pms_calendar_events"
   ];
   const APP = "hotel-easy-pass";
   let client = null, currentUser = null, syncBusy = false;
