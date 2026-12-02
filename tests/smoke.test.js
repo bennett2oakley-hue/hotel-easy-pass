@@ -10,11 +10,11 @@ const root = path.resolve(__dirname, "..");
 
 test("traveler onboarding script parses and recovers from corrupt saved data", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+  const match = html.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(match, "inline onboarding script exists");
   assert.doesNotThrow(() => new Function(match[1]));
-  assert.match(match[1], /function readTraveler\\(\\)/);
-  assert.match(match[1], /localStorage\\.removeItem\\("hep_traveler"\\)/);
+  assert.match(match[1], /function readTraveler\(\)/);
+  assert.match(match[1], /localStorage\.removeItem\("hep_traveler"\)/);
   assert.match(match[1], /browser could not save this profile/i);
 });
 
