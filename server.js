@@ -69,7 +69,7 @@ async function readJson(req) {
 function safePath(urlPath) {
   let decoded;
   try { decoded = decodeURIComponent((urlPath || "/").split("?")[0]); }
-  catch { return null; }
+  catch { throw Object.assign(new Error("Malformed URL path"), { statusCode: 400 }); }
   const relative = decoded === "/" ? "index.html" : decoded.replace(/^\/+/, "");
   const parts = relative.split(/[\\/]/);
   const privateFiles = new Set(["server.js", "stripe-billing.js", "package.json", "package-lock.json", ".env.example"]);
@@ -112,7 +112,12 @@ async function handler(req, res) {
     headers(res, 405, "text/plain; charset=utf-8");
     return res.end("Method Not Allowed");
   }
-  const file = safePath(req.url);
+  let file;
+  try { file = safePath(req.url); }
+  catch (error) {
+    headers(res, error.statusCode || 400, "text/plain; charset=utf-8");
+    return res.end("Bad Request");
+  }
   if (!file) { headers(res, 403, "text/plain; charset=utf-8"); return res.end("Forbidden"); }
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
