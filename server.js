@@ -38,7 +38,7 @@ function headers(res, status, contentType) {
   res.writeHead(status, {
     "Content-Type": contentType,
     "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "ALLOWALL",
+    "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Cache-Control": "no-store"
   });
@@ -67,7 +67,9 @@ async function readJson(req) {
   return parsed;
 }
 function safePath(urlPath) {
-  const decoded = decodeURIComponent((urlPath || "/").split("?")[0]);
+  let decoded;
+  try { decoded = decodeURIComponent((urlPath || "/").split("?")[0]); }
+  catch { return null; }
   const relative = decoded === "/" ? "index.html" : decoded.replace(/^\/+/, "");
   const parts = relative.split(/[\\/]/);
   const privateFiles = new Set(["server.js", "stripe-billing.js", "package.json", "package-lock.json", ".env.example"]);
