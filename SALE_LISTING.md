@@ -61,9 +61,9 @@ A buyer can build revenue through hotel partner programs, affiliate travel offer
 - Analytics dashboard: https://hotel-easy-pass.onrender.com/dashboard.html
 - Repository: https://github.com/bennett2oakley-hue/hotel-easy-pass
 
-## Quality evidence — 2026-11-26
+## Quality evidence — 2026-12-02
 
-The latest GitHub Actions test workflow passed 6 tests with 0 failures; validation and sale-package workflows also passed: [tests](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/45825124242), [validation](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/45825124395), and [package](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/45825124202).
+The latest GitHub Actions test workflow passed **18 tests with 0 failures**; validation and sale-package workflows also passed on the same source revision: [tests](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/46806218651), [validation](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/46806218614), and [package](https://github.com/bennett2oakley-hue/hotel-easy-pass/actions/runs/46806218699). The test suite covers the new browser-storage recovery, server health/static response headers, malformed URL handling, and existing billing/webhook checks. Automated CI does not replace physical-device, live authenticated sync, or real payment acceptance tests.
 
 A read-only browser audit loaded the traveler entry, traveler flow, owner hub, and analytics dashboard on the public Render demo without observed browser console/runtime errors. This did not verify live database persistence, payment processing, real hotel bookings, or provider integrations. Physical-device camera/photo permission checks remain a buyer acceptance item. See [current QA evidence](docs/CURRENT_QA_EVIDENCE.md) for scope and limitations.
 
