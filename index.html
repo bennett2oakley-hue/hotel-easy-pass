@@ -16,9 +16,35 @@
 <p class="small">No account required for the core travel tools.</p><p class="small"><a href="./owner.html">Hotel Owner Hub →</a></p>
 </section></main>
 <script>
-const saved=JSON.parse(localStorage.getItem("hep_traveler")||"null");
+function readTraveler(){
+  try {
+    const raw = localStorage.getItem("hep_traveler");
+    if (!raw) return null;
+    const value = JSON.parse(raw);
+    return value && typeof value === "object" && !Array.isArray(value) &&
+      typeof value.name === "string" && value.name.trim() ? value : null;
+  } catch (error) {
+    console.warn("Saved traveler profile could not be read; starting a fresh session.", error);
+    try { localStorage.removeItem("hep_traveler"); } catch {}
+    return null;
+  }
+}
+const saved=readTraveler();
 if(saved?.name) location.replace("./traveler.html");
-function start(){const name=document.getElementById("name").value.trim();if(!name){document.getElementById("name").focus();return}localStorage.setItem("hep_traveler",JSON.stringify({name,destination:"",tripType:"",travelers:1,days:1,hotel:"need",rental:"undecided",flight:"undecided",needs:[]}));location.href="./traveler.html";}
+function start(){
+  const input=document.getElementById("name");
+  const name=input.value.trim();
+  if(!name){input.focus();return}
+  if(name.length>80){input.setCustomValidity("Please use 80 characters or fewer.");input.reportValidity();return}
+  input.setCustomValidity("");
+  try {
+    localStorage.setItem("hep_traveler",JSON.stringify({name,destination:"",tripType:"",travelers:1,days:1,hotel:"need",rental:"undecided",flight:"undecided",needs:[]}));
+    location.href="./traveler.html";
+  } catch(error) {
+    console.error("Unable to save traveler profile:",error);
+    alert("Your browser could not save this profile. Check available storage space or browser privacy settings, then try again.");
+  }
+}
 document.getElementById("name").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
 </script><script defer src="/productos-badge.js"></script>
 </body></html>
